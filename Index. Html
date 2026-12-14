@@ -83,4 +83,4 @@ When inside a folder, the <Plus :size="16" style="display:inline; vertical-align
 At the bottom right (or via the check button), you will see an **Open** button (<Check :size="16" style="display:inline; vertical-align:middle"/>).
 :::
 
-Clicking this sets the **currently visible folder** as your **Active Workspace** in the sidebar. This loads the folder into the side panel for quick access while editing files.
+Clicking this sets the **currently visible folder** as your **Active Workspace** in the sidebar. This loads the folder into the side panel for quick access whil
