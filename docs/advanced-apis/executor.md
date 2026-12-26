@@ -134,7 +134,7 @@ Forcefully kills a process by its native PID.
 
 ### `moveToForeground()` / `moveToBackground()`
 
-Moves the Executor service between foreground (shows the notification) and background.
+Turns the user's **Keep running in background** terminal setting on or off until a terminal is opened or Acode restarts. To keep Acode running for your plugin's own work, use [Background Running](./background.md) instead.
 
 - Returns: `Promise<string>`.
 

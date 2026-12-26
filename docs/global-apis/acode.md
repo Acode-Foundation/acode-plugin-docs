@@ -353,4 +353,5 @@ const dispose = acode.registerQuickToolsAdapter(tab, adapter);
 - Language server API: [LSP](../advanced-apis/lsp.md)
 - QuickTools input for custom tabs (versionCode `1012+`): [QuickTools Adapter](../interface-apis/quicktools-adapter.md)
 - File handler API: [File Handlers](../advanced-apis/file-handlers.md)
+- Background running (versionCode `1034+`): [Background Running](../advanced-apis/background.md)
 - Terminal API: [Terminal](../advanced-apis/terminal.md)
