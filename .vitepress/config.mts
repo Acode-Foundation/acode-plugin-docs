@@ -153,6 +153,10 @@ export default defineConfig({
 											text: "Backup & Restore",
 											link: "/user-guide/settings/backup-restore",
 										},
+										{
+											text: "Settings Sync",
+											link: "/user-guide/settings/settings-sync",
+										},
 									],
 								},
 								{ text: "Keybindings", link: "/user-guide/keybindings" },

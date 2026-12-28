@@ -32,5 +32,9 @@ Acode creates a `Backup` folder inside it and saves a file named like `Acode_bac
 Plugins in the backup are downloaded and installed again from the plugin registry, so you need an internet connection. Paid plugins are restored with your existing purchase. When it finishes, Acode asks to reload so the changes take effect.
 
 ::: tip
+To keep several devices in step automatically, use [Settings Sync](./settings-sync).
+:::
+
+::: tip
 To go back to the default settings instead, use **Restore default settings** in the Maintenance section of Settings.
 :::

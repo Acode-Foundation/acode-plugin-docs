@@ -206,6 +206,7 @@ await editorManager.flushCacheWrites();
 | `rename-file` | File renamed |
 | `save-file` | File saved |
 | `file-loaded` | File finished loading |
+| `file-load-error` <Badge type="tip" text="v1034+" /> | A file's [`loadError`](../editor-components/editor-file.md#read-only-properties) was set or cleared |
 | `file-content-changed` | File content changed |
 | `add-folder` | Workspace folder added |
 | `remove-folder` | Workspace folder removed |

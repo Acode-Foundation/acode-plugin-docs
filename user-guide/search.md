@@ -26,6 +26,12 @@ Open the sidebar and tap the **search** icon to search every folder open in the 
 
 Type in the **Search** box and results appear as you type, grouped by file with the count of matches and files. Tap a result to open that file at the match.
 
+Tap the empty **Search** box to pick from your recent searches. Each one also restores its case, whole word and regular expression options. **Clear** removes them all.
+
+::: tip
+To search only when you press Enter, set `"searchInFilesOnType": false` in [settings.json](./settings#maintenance).
+:::
+
 ### Options
 
 | Toggle | Meaning |

@@ -21,7 +21,7 @@ new ThemeBuilder(name, type, version);
 | --- | --- | --- | --- |
 | `name` | `string` | `""` | Theme name shown to the user. Its lowercase form is the theme [`id`](#id). |
 | `type` | `"dark" \| "light"` | `"dark"` | Base color scheme. Sets the `theme-type` attribute on `<body>`. |
-| `version` | `"free" \| "paid"` | `"free"` | Leave as `"free"`. Themes that are not `"free"` are treated as Pro themes, and Acode falls back to the default theme for users without Pro. |
+| `version` | `"free" \| "paid"` | `"free"` | Leave as `"free"`. Themes that are not `"free"` are treated as Pro themes, and Acode switches users without Pro back to the System theme. |
 
 ```js
 const theme = new ThemeBuilder("Midnight", "dark");
@@ -56,6 +56,7 @@ Every color starts from a default (listed below), so you only set the values you
 | `errorTextColor` | `--error-text-color` | `rgb(255, 185, 92)` |
 | `successTextColor` | `--success-text-color` | `rgb(22, 152, 44)` |
 | `dangerColor` | `--danger-color` | `rgb(160, 51, 0)` |
+| `dangerTextColor` <Badge type="tip" text="v1034+" /> | `--danger-text-color` | `rgb(255, 255, 255)` |
 
 ### Buttons
 
@@ -86,8 +87,8 @@ Every color starts from a default (listed below), so you only set the values you
 Most themes look coherent after setting just `primaryColor`, `primaryTextColor`, `secondaryColor` and `secondaryTextColor`. Adjust the rest as needed.
 :::
 
-::: info
-The CSS variable `--danger-text-color` exists (default `rgb(255, 255, 255)`) but has no property on `ThemeBuilder`.
+::: tip Check the danger colors
+From versionCode `1034`, dialogs that delete or overwrite something use `dangerColor` with `dangerTextColor` for their confirm button. Make sure the two are readable together.
 :::
 
 ## Other properties
@@ -98,7 +99,7 @@ Read-only. The theme name in lowercase. The `themes` module uses it as the key, 
 
 ### `darkenedPrimaryColor`
 
-A darker variant of `primaryColor`. Acode uses it to darken the status and navigation bars while a dialog is open. While `autoDarkened` is `true` (the default), it is recalculated every time you assign `primaryColor`. Set `autoDarkened = false` first if you want to pick the value yourself:
+A darker variant of `primaryColor`. Acode uses it to darken the status and navigation bars while a dialog is open. From versionCode `1034` it is `primaryColor` under the same 40% black that dims the header, so the bars and the header match. While `autoDarkened` is `true` (the default), it is recalculated every time you assign `primaryColor`. Set `autoDarkened = false` first if you want to pick the value yourself:
 
 ```js
 theme.autoDarkened = false;
@@ -112,9 +113,33 @@ Optional pairings that Acode applies together with the theme when the user selec
 
 - `preferredEditorTheme`: id of an [editor theme](../utilities/editor-themes.md).
 - `preferredFont`: name of a registered [font](./fonts.md).
-- `preferredTerminalTheme`: id of a terminal theme (for example `"dark"`). Acode only applies this one the first time it applies a theme after starting, so don't rely on it to switch the terminal theme.
+- `preferredTerminalTheme`: id of a terminal theme (for example `"dark"`). Before versionCode `1034`, Acode only applied this one the first time it applied a theme after starting.
 
 All three default to `null`, meaning "leave the user's choice alone".
+
+### `glassTint` <Badge type="tip" text="v1034+" />
+
+Makes pages, dialogs and menus see-through, like the built-in **Glass** themes. It defaults to `null`, which means a solid theme.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `page` | `string` | Color of pages as `"red, green, blue"`, for example `"31, 31, 42"`. |
+| `floating` | `string` | Color of dialogs and menus, in the same format. |
+| `backdropFilter` | `string` | CSS filters added to the blur. Use them to bring what is behind closer to the tint so text stays readable. |
+| `unfilteredOpacity` | `number` | Opacity of dialogs and menus on devices that can't blur what is behind them. |
+
+```js
+theme.secondaryColor = "rgb(31, 31, 42)";
+theme.popupBackgroundColor = "rgb(42, 42, 57)";
+theme.glassTint = {
+  page: "31, 31, 42",
+  floating: "42, 42, 57",
+  backdropFilter: "brightness(0.2)",
+  unfilteredOpacity: 1,
+};
+```
+
+Keep `secondaryColor` and `popupBackgroundColor` solid and close to the tint. They are used when the device asks for reduced transparency. Pages are see-through only on devices that can blur.
 
 ## Methods
 
@@ -122,7 +147,7 @@ All three default to `null`, meaning "leave the user's choice alone".
 
 Returns a plain object with `name`, `type`, `version` and one camelCase key per color property (for example `primaryColor`).
 
-`colorType` controls how colors are written: `"none"` (default) keeps them as you set them, `"hex"` converts to hex and `"rgba"` converts to `rgba()`.
+`colorType` controls how colors are written: `"none"` (default) keeps them as you set them, and `"hex"` converts to hex. Don't pass `"rgba"`: it throws an error in current versions of Acode, including 1.13.12.
 
 ### `toString()`
 
@@ -131,6 +156,14 @@ Returns a plain object with `name`, `type`, `version` and one camelCase key per 
 ### `css`
 
 Read-only getter that returns the theme as a single `:root { ... }` rule with all CSS variables.
+
+### `cssVariables` <Badge type="tip" text="v1034+" />
+
+Read-only getter that returns the same variables without the `:root` selector. Use it to show a theme on a single element:
+
+```js
+$preview.style.cssText = theme.cssVariables;
+```
 
 ### `matches(id)`
 
@@ -148,7 +181,7 @@ Creates a theme from an object shaped like the output of `toJSON()`. `name`, `ty
 const copy = ThemeBuilder.fromJSON(theme.toJSON());
 ```
 
-The copy holds the name, type, version and colors only. `toJSON()` leaves out `preferredEditorTheme`, `preferredTerminalTheme`, `preferredFont`, `autoDarkened` and `darkenedPrimaryColor`, so set them again on the copy if you need them.
+The copy holds the name, type, version and colors only. `toJSON()` leaves out `preferredEditorTheme`, `preferredTerminalTheme`, `preferredFont`, `glassTint`, `autoDarkened` and `darkenedPrimaryColor`, so set them again on the copy if you need them.
 
 ## Full example
 

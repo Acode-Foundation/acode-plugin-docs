@@ -62,7 +62,7 @@ themes.list().forEach(({ id, name, type }) => {
 
 ### `update(theme)`
 
-Copies every value from `theme.toJSON()` (`name`, `type`, `version` and **all** colors) onto the registered theme with the same id. If no such theme exists, it is added instead.
+Copies every value from `theme.toJSON()` (`name`, `type` and **all** colors) onto the registered theme with the same id. Before versionCode `1034`, `version` was copied too. If no such theme exists, it is added instead.
 
 Colors you did not set on `theme` are copied too, as ThemeBuilder defaults. To change a few colors, edit the registered theme directly, or pass a theme with every color set:
 
@@ -72,11 +72,15 @@ theme.primaryColor = "#11111b";
 ```
 
 ::: info
-`toJSON()` does not include `preferredEditorTheme`, `preferredTerminalTheme`, `preferredFont`, `autoDarkened` or `darkenedPrimaryColor`, so `update` does not copy them. Set those on the registered theme directly.
+`toJSON()` does not include `preferredEditorTheme`, `preferredTerminalTheme`, `preferredFont`, `glassTint`, `autoDarkened` or `darkenedPrimaryColor`, so `update` does not copy them. Set those on the registered theme directly.
 :::
 
 ::: warning
 `update` (or editing the registered theme) changes the stored theme, but it does **not** re-render the UI. If the theme is currently active, its new colors show up the next time the theme is applied (for example, when the user re-selects it or restarts Acode).
+:::
+
+::: info
+`themes.apply()` still exists for older plugins but does nothing. Only the user can switch the app theme.
 :::
 
 ## Example: ship a theme with your plugin

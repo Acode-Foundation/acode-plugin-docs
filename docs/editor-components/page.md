@@ -53,6 +53,7 @@ const myPage = page('My Plugin Page', {
 | `innerHTML` | string | The page's inner HTML content |
 | `textContent` | string | The page's text content |
 | `lead` | HTMLElement | The lead element if defined |
+| `hiding` <Badge type="tip" text="v1034+" /> | boolean | `true` from `hide()` until the page is shown again. Read-only |
 
 :::info
 You'll need to implement `show` method according to your situation at your own.

@@ -41,6 +41,26 @@ sideBarApps.add(
   }
 );
 ```
+#### Icon appearance
+
+From versionCode `1034`, all sidebar icons are drawn at the same visible size, and image icons are turned into a single-color mask that follows the theme. You don't need to change anything for this. A simple shape on a transparent background gives the best result.
+
+To keep the original colors, pass `monochrome: false` to [`acode.addIcon`](../global-apis/acode.md#addicon-iconname-iconsrc-options):
+
+```javascript
+acode.addIcon('my-logo', baseUrl + 'logo.png', { monochrome: false });
+sideBarApps.add('my-logo', 'my_app_id', 'My App', init);
+```
+
+If your icon class comes from your own stylesheet, set `--sidebar-icon` on it instead:
+
+```css
+.icon.my-logo {
+  background: url("logo.png") no-repeat center / 24px;
+  --sidebar-icon: original;
+}
+```
+
 ### `get(id: string): HTMLElement`
 
 Gets the container element for the app with the given ID.

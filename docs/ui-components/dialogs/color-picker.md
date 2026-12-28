@@ -26,6 +26,9 @@ In this example, the color picker dialog box will open with the default color se
 - **`onhide (Function):`**
   - An optional callback function to be called when the color picker dialog box is closed.
 
+- **`title (string):`** <Badge type="tip" text="v1034+" />
+  - An optional heading for the dialog, such as the name of the color being picked. Defaults to "Choose color" in the user's language.
+
 ## Returns
 
 The `colorPicker` component returns a promise that:
