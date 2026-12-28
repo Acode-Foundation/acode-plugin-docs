@@ -10,6 +10,8 @@ General application behavior and preferences.
 | **QuickTools**       | Toggle the visibility of the QuickTools bar.                         |
 | **Floating Button**  | Show or hide the floating trigger button for QuickTools.             |
 | **Trigger Mode**     | **Touch** or **Click**. Use 'Click' if using an external mouse.      |
+| **Cursor controller** | Show a knob between the QuickTools rows. Drag it to move the cursor precisely, or hold it still first to select text. |
+| **Cursor controller haptics** | Feel a tick each time the knob moves the cursor. |
 
 ![QuickTools Configuration](/quicktools_configure_page.png)
 
@@ -58,3 +60,7 @@ General application behavior and preferences.
 | **Default Encoding**    | Set default character encoding for opening files.                                              |
 | **Clean Install State** | Clear plugin installation states. Useful if a plugin installation gets stuck or for debugging. |
 | **Confirm on Exit**     | Ask for confirmation before closing the app.                                                   |
+
+## Welcome Page
+
+The Welcome page opens when there are no files to restore. To start with an empty file instead, turn off **Show welcome page on startup** at the bottom of the Welcome page.

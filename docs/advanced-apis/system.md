@@ -1,6 +1,6 @@
 # System
 
-The `system` module wraps Acode's native Android bridge (`cordova-plugin-system`). It is clobbered to `window.system` and provides low-level device, file, storage, permission, intent, and shortcut utilities that Acode itself uses.
+The `system` module wraps Acode's native bridge. It is available as `window.system` and provides low-level device, file, storage, permission, intent, and shortcut utilities that Acode itself uses.
 
 ```js
 const system = window.system;
@@ -66,6 +66,43 @@ Extracts an app asset to a destination path.
 ### `getNativeLibraryPath(success, error)`
 
 Resolves the directory where native libraries are stored.
+
+## Network
+
+### `httpStream(url, options?): Promise<Response>` <Badge type="tip" text="v1010+" />
+
+Makes an HTTP request from native code and streams the response body as it arrives. Use it for server-sent events, long downloads, and servers that don't allow browser requests (CORS).
+
+```js
+const response = await system.httpStream("https://api.example.com/chat", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ prompt: "Hello" }),
+  signal: controller.signal,
+});
+
+const decoder = new TextDecoder();
+const reader = response.body.getReader();
+while (true) {
+  const { done, value } = await reader.read();
+  if (done) break;
+  console.log(decoder.decode(value, { stream: true }));
+}
+```
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `method` | `string` | `"GET"` | HTTP method. |
+| `headers` | `object` | | Request headers. |
+| `body` | `string` | | Request body, sent as UTF-8 text. |
+| `bodyIsBase64` | `boolean` | `false` | Decode `body` from base64 before sending it. |
+| `followRedirects` | `boolean` | `true` | |
+| `connectTimeout` | `number` | `30000` | In milliseconds. |
+| `readTimeout` | `number` | `0` | In milliseconds. `0` means no timeout. |
+| `chunkSize` | `number` | `32768` | Requested chunk size in bytes. |
+| `signal` | `AbortSignal` | | Aborting it cancels the request. |
+
+A 4xx or 5xx status is a normal response, so check `response.ok`. The promise rejects only when the request itself fails. A chunk can end in the middle of a character or an event.
 
 ## Storage management
 
@@ -155,6 +192,12 @@ Shares a text string through the system share sheet.
 
 Opens a url in the system browser.
 
+::: info Links to websites on Android
+From versionCode `1034`, websites can't replace the app's own page. `window.open()`, `target="_blank"` links and navigation to a website open in the user's browser. If it wasn't caused by a tap, Acode asks the user first. To show a website inside Acode, use `inAppBrowser` or the [WebView API](./webview.md).
+
+Websites inside an `<iframe>` can't call Acode's native functions either.
+:::
+
 ### `inAppBrowser(url, title, showButtons, disableCache)`
 
 Opens a url in Acode's in-app browser. Returns an object with `onOpenExternalBrowser` and `onError` callbacks that can be assigned:
@@ -178,6 +221,44 @@ system.launchApp(
 );
 ```
 
+### `launchAppWithFile(options, success?, error?)` <Badge type="tip" text="v1029+" />
+
+Launches another app and gives it access to one or more files.
+
+```js
+system.launchAppWithFile(
+  {
+    app: "org.love2d.android",
+    className: "org.love2d.android.GameActivity",
+    fileUri: "file:///storage/emulated/0/Games/mygame.love",
+    mimeType: "application/zip",
+  },
+  (result) => console.log(result.uris, result.component),
+  (err) => console.error(err),
+);
+```
+
+Pass `app`, a file, or both.
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `app` | `string` | Package name of the target app. Leave it out to let the system choose. |
+| `className` | `string` | Full activity class name. Requires `app`. |
+| `fileUri` | `string` | `file://` or `content://` URL of a file. |
+| `fileUris` | `string[]` | Several files. `fileUri`, if given, comes first. |
+| `mimeType` | `string` | Detected from the files when left out. |
+| `action` | `string` | `VIEW`, `EDIT`, `SEND`, `SEND_MULTIPLE`, `RUN` or a full action name. Defaults to `VIEW` for one file, `SEND_MULTIPLE` for several and `MAIN` for none. |
+| `extras` | `object` | Intent extras: strings, numbers, booleans or arrays of them. |
+| `categories` | `string[]` | Intent categories, such as `"LAUNCHER"`. |
+| `flags` | `Array<string \| number>` | Extra intent flags, such as `"CLEAR_TOP"`. |
+| `filename` | `string` | Name to use if Acode has to make a shareable copy. |
+| `clipLabel` | `string` | Label of the shared item. Defaults to the file name. |
+| `writeAccess` | `boolean` | Let the app change the file. Implied by `EDIT`. |
+| `attachAsStream` | `boolean` | Also put the first file in `Intent.EXTRA_STREAM`. |
+| `newTask` | `boolean` | Launch in a new task. Defaults to `true`. |
+
+`success` receives `{ uri, uris, app, className, component, action, mimeType }`.
+
 ## Shortcuts
 
 ### `addShortcut(shortcut, success, error)`
@@ -198,9 +279,13 @@ Pins a file shortcut.
 
 ## Intents
 
-### `getCordovaIntent(success, error)`
+### `getIntent(success, error)` <Badge type="tip" text="v1023+" />
 
-Resolves the intent that launched the app (for handling external open requests).
+Resolves the intent that launched the app (for handling external open requests): `{ action, data, type, package, extras, uris? }`.
+
+::: warning
+`getCordovaIntent` was removed in versionCode `1023`. Use `getIntent` instead.
+:::
 
 ### `setIntentHandler(handler, onerror)`
 
@@ -226,11 +311,11 @@ const changed = await system.compareFileText(file.uri, file.encoding, text);
 
 ### `setUiTheme(systemBarColor, theme, success?, error?)`
 
-Sets the Android system bar colors to match a theme. `systemBarColor` is a hex color; `theme` is the theme id. A pure white color is mapped to `#fffffe` so status bar icons stay visible.
+Sets the Android system bar colors to match a theme. `systemBarColor` is a hex color; `theme` is the theme as an object with hex colors, from [`theme.toJSON("hex")`](../helpers/theme-builder.md#tojson-colortype). A pure white color is mapped to `#fffffe` so status bar icons stay visible.
 
-### `setInputType(type, success, error)`
+### `setInputType(type, success?, error?)`
 
-Changes the soft-keyboard input type.
+Changes how the soft keyboard suggests text. `type` is `"NORMAL"`, `"NO_SUGGESTIONS"` or `"NO_SUGGESTIONS_AGGRESSIVE"`.
 
 ### `setNativeContextMenuDisabled(disabled, success, error)`
 

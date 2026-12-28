@@ -54,6 +54,7 @@ Both methods are equivalent and accept & return the same parameters.
 | highlightStyles | `boolean` | Adopt the static CodeMirror highlight stylesheet into this custom tab's shadow root. Use only when the tab will render `codeHighlight` HTML. Available from **versionCode `1008`** | `false` |
 | hideQuickTools | `boolean` | Whether to hide quicktools for this tab | `false` |
 | pinned | `boolean` | Pin the tab to prevent accidental closing | `false` |
+| persistInSession | `boolean` | Restore the tab when Acode reopens | `true` |
 | readOnly | `boolean` | Open the file as read-only | `false` |
 | paneId | `string` | Target editor pane id (multi-pane layout) | - |
 | pane | `object` | Target editor pane instance (multi-pane layout) | - |
@@ -83,6 +84,9 @@ Both methods are equivalent and accept & return the same parameters.
 | SAFMode | `'single' \| 'tree' \| null` | Storage access framework mode |
 | loaded | `boolean` | Whether file has completed loading text |
 | loading | `boolean` | Whether file is still loading text |
+| loadError <Badge type="tip" text="v1034+" /> | `string \| null` | Why the last load stopped while the tab stayed open, such as not enough memory for its unsaved edits. Listen for `file-load-error` on [`editorManager`](../global-apis/editor-manager.md#events) to follow it |
+| savedEol | `'windows' \| 'unix'` | Line ending of the file on disk, before any unsaved change |
+| canSave | `boolean` | Whether the save controls apply to this tab |
 | session | `Proxy<EditorState>` | Session state with Ace-compatible helper methods |
 | readOnly | `boolean` | Whether file is readonly |
 | markChanged | `boolean` | Whether to mark changes when session text changes |
@@ -185,6 +189,13 @@ Checks if file has unsaved changes.
 
 ```js
 const changed = await file.isChanged();
+```
+
+#### [hasUnsavedChanges()](#hasunsavedchanges)
+Checks if the document differs from the saved version, without reading the file.
+
+```js
+const unsaved = file.hasUnsavedChanges();
 ```
 
 #### [canRun()](#canrun)

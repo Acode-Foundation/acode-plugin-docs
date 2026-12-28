@@ -215,7 +215,7 @@ Registers a CSS class that shows an image as an icon.
 
 - `iconName`: the class name to create.
 - `iconSrc`: URL or data URI of the image.
-- `options.monochrome`: when `true`, the image is used as a mask and takes the current text color, so an SVG follows the theme. Otherwise the image keeps its own colors.
+- `options.monochrome`: when `true`, the image is used as a mask and takes the current text color, so an SVG follows the theme. Otherwise the image keeps its own colors, except in the sidebar: from versionCode `1034`, [sidebar apps](../interface-apis/sidebar-apps.md#icon-appearance) show image icons in one color unless you pass `false`.
 
 ::: info 
 The `options.monochrome` is added in versionCode `967`.
@@ -322,11 +322,19 @@ This API was added in `v1.11.0` (versionCode: `956`) and marked stable in `v1.11
 
 ### `waitForPlugin(pluginId: string): Promise<boolean>`
 
-Resolves when the target plugin has loaded.
+Resolves with `true` when the target plugin has loaded, or right away if it already has. Rejects if Acode finishes loading plugins at startup and the plugin isn't among them.
 
 ```js
-await acode.waitForPlugin("com.example.other-plugin");
+try {
+  await acode.waitForPlugin("com.example.other-plugin");
+} catch {
+  // not installed, disabled or failed to load
+}
 ```
+
+::: info
+Before versionCode `1034`, the promise could resolve with `undefined` instead of `true`. Don't check the value if you support older versions; wait for the promise instead.
+:::
 
 ### `clearBrokenPluginMark(pluginId: string): void`
 

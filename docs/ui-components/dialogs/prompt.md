@@ -48,6 +48,10 @@ Always check for `null` before using the result. An empty string is a valid answ
 While the value is invalid, the **OK** button is disabled and an "invalid value" message is shown under the input.
 
 ::: info
+From versionCode `1034`, an optional prompt that opens empty can be submitted right away if an empty value passes `match` and `test`. To check that, `test` is called with `""` before the user types anything. An exception thrown by `test` counts as an invalid value.
+:::
+
+::: info
 If you set both `match` and `test`, only `test` decides. Do the regex check inside `test` if you need both.
 :::
 

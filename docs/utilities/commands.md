@@ -66,6 +66,19 @@ const all = commands.registry.list();
 console.log(all.map((cmd) => cmd.name));
 ```
 
+## Built-in multi-cursor commands <Badge type="tip" text="v1034+" />
+
+These commands have no key binding by default. Users can assign one, and plugins can run them on the active editor:
+
+| Name | Description |
+| --- | --- |
+| `selectMoreAfter` | Selects the next occurrence of the selection. With nothing selected, it selects the word at the cursor. |
+| `findAll` | Selects every occurrence of the selection, or of the word at the cursor. |
+
+```js
+commands.registry.execute("findAll", editorManager.editor);
+```
+
 ## Convenience Methods On `acode`
 
 These call the same registry internally:

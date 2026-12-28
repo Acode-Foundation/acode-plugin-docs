@@ -54,6 +54,19 @@ const color = Color("#ff0000");
 color.lighten(0.3); // Makes the red 30% lighter
 ```
 
+### blend(color: string, opacity: number) <Badge type="tip" text="v1034+" />
+
+Lays another color over this one, the way CSS opacity does.
+
+- `color`: The CSS color on top
+- `opacity`: Opacity of the color on top, between 0 and 1
+- Returns: The modified Color instance. Its own alpha is kept.
+
+```js
+const color = Color("#ffffff");
+color.blend("#000000", 0.4).hex.toString(); // "#999999"
+```
+
 ## Properties
 
 ### isDark
@@ -92,16 +105,26 @@ Color("#ff0000").luminance // ~0.2126
 
 ### hex
 
-Returns the hexadecimal representation of the color.
+Returns the color as a hex object. Call `toString()` to get the string, which is uppercase and includes the alpha only when the color isn't opaque. Pass `true` or `false` to `toString()` to force the alpha in or out.
 
 ```js
-Color("rgb(255,0,0)").hex // "#ff0000"
+Color("rgb(255,0,0)").hex.toString() // "#FF0000"
 ```
 
 ### hsl
 
-Returns the HSL representation of the color.
+Returns the HSL representation of the color. Every value is between 0 and 1. It also has a `toString()`.
 
 ```js
-Color("#ff0000").hsl // {h: 0, s: 1, l: 0.5}
+Color("#ff0000").hsl // {h: 0, s: 1, l: 0.5, a: 1}
+Color("#ff0000").hsl.toString() // "hsl(0, 100%, 50%)"
+```
+
+### rgb
+
+Returns the red, green and blue values (0 to 255) and the alpha (0 to 1). It also has a `toString()`.
+
+```js
+Color("#ff0000").rgb // {r: 255, g: 0, b: 0, a: 1}
+Color("#ff0000").rgb.toString() // "rgb(255, 0, 0)"
 ```

@@ -13,7 +13,8 @@ import {
   SlidersHorizontal,
   Smartphone,
   Zap,
-  ArchiveRestore
+  ArchiveRestore,
+  RefreshCw
 } from 'lucide-vue-next';
 </script>
 
@@ -62,8 +63,13 @@ You can open the Settings page using any of the following methods:
 |             Icon             | Category                                            | Description                                  |
 | :--------------------------: | :-------------------------------------------------- | :------------------------------------------- |
 | <ArchiveRestore :size="18"/> | [**Backup & Restore**](./settings/backup-restore)   | Save your setup to a file or restore it.     |
+|   <RefreshCw :size="18"/>    | [**Settings sync**](./settings/settings-sync)       | Keep settings the same on all your devices (Pro). |
 |    <FileJson :size="18"/>    | **Edit settings.json**                              | Manually edit the JSON settings file.        |
 |   <RotateCcw :size="18"/>    | **Restore Defaults**                                | Reset all settings to defaults.              |
+
+::: tip Editing settings.json
+Changes apply as soon as you save the file in Acode. If you changed it with another app, run **Reload settings** from the [Command Palette](./command-palette). Acode asks to reload when a change needs it, such as switching the editor renderer.
+:::
 
 ### About Acode
 

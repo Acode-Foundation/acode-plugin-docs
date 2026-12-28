@@ -39,6 +39,9 @@ With `options.returnState` set, it resolves with an object instead. See below.
 
 | Option | Type | Description |
 | --- | --- | --- |
+| `confirmText` <Badge type="tip" text="v1034+" /> | `string` | Label of the confirm button. Defaults to **OK**. |
+| `danger` <Badge type="tip" text="v1034+" /> | `boolean` | Show the confirm button in red. Use it when confirming deletes, overwrites or discards something. |
+| `hideCancel` <Badge type="tip" text="v1034+" /> | `boolean` | Leave out the **Cancel** button. The back button still cancels. |
 | `checkboxText` | `string` | Adds a checkbox (unchecked) with this label under the message, such as "Don't ask again". |
 | `returnState` | `boolean` | Resolve with `{ confirmed, checked }` instead of a boolean, so you can read the checkbox. |
 | `signal` | `AbortSignal` | Aborting the signal closes the dialog and counts as **Cancel**. |
@@ -55,6 +58,17 @@ const confirm = acode.require("confirm");
 if (await confirm("Delete file", "This cannot be undone. Continue?")) {
   // delete it
 }
+```
+
+### Destructive action
+
+Name the action on the button and mark it as dangerous. Older versions of Acode ignore both options and show a normal **OK** button.
+
+```js
+const ok = await confirm("Warning", `Delete "${name}"?`, false, {
+  confirmText: "Delete",
+  danger: true,
+});
 ```
 
 ### With a checkbox
@@ -84,7 +98,7 @@ const ok = await confirm("Still there?", "Continue syncing?", false, {
 ```
 
 ::: tip
-`acode.confirm(title, message)` is a shorter wrapper that accepts only the first two arguments.
+`acode.confirm(title, message)` is a shorter wrapper that accepts only the first two arguments, so it ignores `isHTML` and every option above.
 :::
 
 ## See also
