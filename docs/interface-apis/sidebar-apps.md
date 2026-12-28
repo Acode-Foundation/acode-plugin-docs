@@ -48,7 +48,9 @@ From versionCode `1034`, all sidebar icons are drawn at the same visible size, a
 To keep the original colors, pass `monochrome: false` to [`acode.addIcon`](../global-apis/acode.md#addicon-iconname-iconsrc-options):
 
 ```javascript
-acode.addIcon('my-logo', baseUrl + 'logo.png', { monochrome: false });
+// baseUrl comes from your init callback and may not end with "/"
+const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+acode.addIcon('my-logo', `${base}logo.png`, { monochrome: false });
 sideBarApps.add('my-logo', 'my_app_id', 'My App', init);
 ```
 
