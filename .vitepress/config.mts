@@ -445,6 +445,10 @@ export default defineConfig({
 									link: "/docs/advanced-apis/executor",
 								},
 								{
+									text: "Background Running",
+									link: "/docs/advanced-apis/background",
+								},
+								{
 									text: "System",
 									link: "/docs/advanced-apis/system",
 								},

@@ -18,7 +18,12 @@ Acode provides a full Linux terminal environment using proot with Alpine Linux.
 4. Once installed, the terminal opens as an editor tab
 
 ::: info Background Process
-The terminal runs as a foreground service. It will continue running in the background unless you explicitly close it or your device kills the process.
+Terminal commands and servers keep running while you use other apps. To turn this off, open the terminal settings and switch off **Keep running in background**.
+
+- **Android** shows a notification while a terminal is open. Its **Exit** button stops everything.
+- **iOS** allows about 30 seconds. On iOS 26 and later, a running command can continue for up to an hour, shown as a Live Activity with a **Stop** button.
+
+Your device can still stop Acode when it is low on memory or battery.
 :::
 
 ## File Access
