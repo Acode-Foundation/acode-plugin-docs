@@ -2,6 +2,10 @@
 
 The SideBar Apps API allows you to add mini app to the sidebar of the Acode editor. This provides a way to extend the editor's functionality with custom UI components that are easily accessible from the sidebar.
 
+::: tip
+If you only need an icon that opens your plugin's page, use the [App Launcher](./app-launcher) instead.
+:::
+
 ## Usage
 
 To use the `SideBarApps` module, import it at the top of your plugin main file:

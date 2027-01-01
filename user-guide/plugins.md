@@ -32,3 +32,5 @@ The Plugins page allows you to manage all aspects of plugin functionality in Aco
 | **Update**    | Update an installed plugin to the latest version.    |
 | **Uninstall** | Remove a plugin from Acode.                          |
 | **Settings**  | Access plugin-specific configuration (if available). |
+
+Some plugins add an app to the [app drawer](./app-drawer). You can also uninstall such a plugin from there: touch and hold its app and choose **Uninstall plugin**.

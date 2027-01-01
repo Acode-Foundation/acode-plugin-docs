@@ -35,6 +35,7 @@ General application behavior and preferences.
 | **Change Language**   | Switch app language (English, Hindi, Spanish, etc.).                                           |
 | **Fullscreen**        | Hide title bar extra area and congested spacing for a larger workspace. (Disabled by default). |
 | **Show Side Buttons** | Toggle visibility of right-side utility buttons (e.g., Problems).                              |
+| **Add app**           | Add a shortcut of your own to the [app drawer](../app-drawer). (versionCode 1035+)             |
 
 ## Keyboard & Input
 

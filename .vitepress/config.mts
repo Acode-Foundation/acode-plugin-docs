@@ -115,6 +115,7 @@ export default defineConfig({
 									link: "/user-guide/command-palette",
 								},
 								{ text: "File Browser", link: "/user-guide/file-browser" },
+								{ text: "App Drawer", link: "/user-guide/app-drawer" },
 								{ text: "Search", link: "/user-guide/search" },
 								{ text: "Remote Access", link: "/user-guide/remote-access" },
 								{ text: "Plugins", link: "/user-guide/plugins" },
@@ -417,6 +418,10 @@ export default defineConfig({
 								{
 									text: "SideBar Apps",
 									link: "/docs/interface-apis/sidebar-apps",
+								},
+								{
+									text: "App Launcher",
+									link: "/docs/interface-apis/app-launcher",
 								},
 								{
 									text: "Side Buttons",
