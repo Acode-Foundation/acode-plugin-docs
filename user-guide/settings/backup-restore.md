@@ -12,10 +12,10 @@ Open it from **Settings** > **Backup & Restore**.
 
 | Included | Not included |
 | :------- | :----------- |
-| All settings (including your custom theme) | FTP / SFTP connections, and apps that open files or folders on them |
+| All settings (including your custom theme) | FTP / SFTP connections, and apps that open files on them |
 | Key bindings | Open files, folders and other app state |
 | The list of installed plugins | Terminal files (see [Terminal backup](../terminal#backup-restore)) |
-| Your own apps in the [app drawer](../app-drawer) (versionCode 1035+) | Shortcuts on your phone's home screen |
+| Your own apps in the [app drawer](../app-drawer) (versionCode 1035+) | The files those apps open, the data they saved, and shortcuts on your phone's home screen |
 
 ## Creating a Backup
 

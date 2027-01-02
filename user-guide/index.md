@@ -49,7 +49,7 @@ Manage files, workspaces, and projects
 
 **[App Drawer](./app-drawer)**
 
-Open websites, folders and commands with one tap
+Open websites, your own web apps and plugin tools with one tap
 
 </div>
 

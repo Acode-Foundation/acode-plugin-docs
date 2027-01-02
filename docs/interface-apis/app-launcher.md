@@ -82,13 +82,13 @@ Removes an app, for example when the user turns off a feature of your plugin. No
 
 Anything that contains `/` or `:` is treated as an image URL.
 
-On Android, the home screen shortcut uses the same icon. An image from another website needs to allow cross-origin use (CORS). Otherwise the shortcut shows the initials, so prefer an image from your plugin.
+The home screen uses the same icon. An image from another website needs to allow cross-origin use (CORS). Otherwise the home screen shows the initials, so prefer an image from your plugin.
 
 ## What the user can do
 
 The user can touch and hold your app to:
 
-- **Add it to the home screen** on Android, or to the menu of the Acode icon on iOS.
+- **Add it to the home screen**. Android shows it as an icon, and iOS shows it in Acode's widget. On iOS, the user can also add it to the menu of the Acode icon.
 - **Uninstall your plugin**, after confirming it.
 
 The user can't edit or delete an app that a plugin added. It goes away only when your plugin removes it or is uninstalled or disabled.
@@ -100,3 +100,34 @@ Acode knows which plugin an app belongs to from the script that calls `add`. Cal
 You don't need to do anything for shortcuts to work. Tapping one opens Acode if needed, waits for your plugin to load and calls `onclick`. Pages that are open are closed first, unless one is asking the user something.
 
 Websites and other apps can't open your app through a link. To offer a link of your own, handle it with the [Intent API](../advanced-apis/intent).
+
+## Scripts
+
+Users can also add a JavaScript file of their own to the drawer with **Run script**, without making a plugin. The script runs each time its app is tapped, and gets what a plugin gets:
+
+| Variable | Value |
+| --- | --- |
+| `acode` | The same global as in a plugin, so `acode.require()` works. |
+| `$page` | A full-screen page for the script to fill and show, like the `$page` of a plugin. |
+| `baseUrl` | URL of the script's folder, for loading files that are next to it. Empty if the script is in a folder that Android's file picker gave access to. |
+| `scriptUrl` | Location of the script, for reading other files next to it with [`fsOperation`](../utilities/fs). |
+
+```js
+const fs = acode.require("fsOperation");
+const Url = acode.require("url");
+
+const folder = Url.dirname(scriptUrl);
+const notes = await fs(Url.join(folder, "notes.txt")).readFile("utf-8");
+
+$page.settitle("Notes");
+const $notes = document.createElement("pre");
+$notes.className = "main scroll";
+$notes.textContent = notes;
+$page.body = $notes;
+$page.show();
+```
+
+- `await` works at the top level, but `import` and `export` statements don't.
+- The file is read again each time, so changes work without reloading Acode.
+- If the script throws, Acode shows the error. If the user closes a file browser that the script opened, the script ends without one.
+- Unlike with a plugin, nothing is undone afterwards. Event listeners, commands and styles that a script adds stay until Acode reloads, and running it again adds them twice.
