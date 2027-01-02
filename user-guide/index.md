@@ -2,6 +2,7 @@
 import { 
   Command, 
   FolderOpen, 
+  LayoutGrid,
   Globe, 
   Puzzle, 
   Terminal, 
@@ -40,6 +41,15 @@ Quickly access any command with `Ctrl+Shift+P`
 **[File Browser](./file-browser)**
 
 Manage files, workspaces, and projects
+
+</div>
+
+<div style="padding: 1rem; border: 1px solid var(--vp-c-divider); border-radius: 8px;">
+<LayoutGrid :size="20" style="color: var(--vp-c-brand-1);"/>
+
+**[App Drawer](./app-drawer)**
+
+Open websites, your own web apps and plugin tools with one tap
 
 </div>
 

@@ -62,6 +62,7 @@ Options accepted by `create()`:
 
 - `mode`: `'fullscreen'` or `'hidden'` (default `'hidden'`). Fullscreen opens the WebView in its own activity; hidden creates a headless WebView that is never displayed.
 - `title`: Title shown in the fullscreen activity.
+- `standalone`: Boolean, shows only the page of a fullscreen WebView, like an installed app (default `false`). There is no toolbar, and the system bars take the page's background color. Requires versionCode 1035+.
 - `allowNavigation`: Boolean, whether the page is allowed to navigate (default `true`). When `false`, all in-page navigation is blocked.
 - `allowDownloads`: Boolean, enables downloads (default `false`). Downloads are confirmed with a dialog and saved via the system DownloadManager into the public Downloads directory.
 - `visible`: Boolean, whether a fullscreen WebView is shown immediately (default `true`). When `false`, the launch is deferred until `show()` is called.
